@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porsche Panamera - Specifications & Details</title>
+  <link rel="stylesheet" href="panamera.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Panamera navigation">
+      <div class="nav-brand">Porsche Panamera</div>
+      <ul class="nav-links">
+        <li><button id="goBackBtn" tabindex="0" aria-label="Go back to Porsche homepage">Go Back</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Panamera hero video">
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="../videos/panamera-poster.jpg"
+        tabindex="-1"
+      >
+        <source src="../videos/panamera.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="overlay"></div>
+      <h1 class="hero-title">Porsche Panamera</h1>
+    </section>
+
+    <!-- Description Section -->
+    <section class="description" aria-label="Panamera description">
+      <h2>About the Panamera</h2>
+      <p>The Porsche Panamera is a four-door luxury sedan that redefines executive travel. With its sleek design and powerful engines, it delivers sports car performance in a grand touring package.</p>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs" aria-label="Panamera specifications">
+      <h2>Specifications</h2>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <h3>Engine & Power</h3>
+          <p>Turbocharged 2.9L V6, 325 hp (base); up to 4.0L V8 twin-turbo, 620 hp (Turbo S).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Acceleration</h3>
+          <p>0-60 mph in 3.1 seconds (Turbo S).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Range</h3>
+          <p>N/A (gasoline).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Top Speed</h3>
+          <p>196 mph (Turbo S).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Battery</h3>
+          <p>N/A.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Charging</h3>
+          <p>N/A.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="panamera.js"></script>
+</body>
+</html>

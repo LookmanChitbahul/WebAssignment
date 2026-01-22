@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porsche Cayenne - Specifications & Details</title>
+  <link rel="stylesheet" href="cayenne.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Cayenne navigation">
+      <div class="nav-brand">Porsche Cayenne</div>
+      <ul class="nav-links">
+        <li><button id="goBackBtn" tabindex="0" aria-label="Go back to Porsche homepage">Go Back</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Cayenne hero video">
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="../videos/cayenne-poster.jpg"
+        tabindex="-1"
+      >
+        <source src="../videos/cayenne.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="overlay"></div>
+      <h1 class="hero-title">Porsche Cayenne</h1>
+    </section>
+
+    <!-- Description Section -->
+    <section class="description" aria-label="Cayenne description">
+      <h2>About the Cayenne</h2>
+      <p>The Porsche Cayenne is a luxury SUV that blends sporty performance with everyday versatility. Powered by a turbocharged V6 or V8 engine, it offers exceptional handling and comfort for families and adventurers alike.</p>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs" aria-label="Cayenne specifications">
+      <h2>Specifications</h2>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <h3>Engine & Power</h3>
+          <p>Turbocharged 3.0L V6, 375 hp (base); up to 4.0L V8 twin-turbo, 631 hp (Turbo GT).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Acceleration</h3>
+          <p>0-60 mph in 3.9 seconds (Turbo).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Range</h3>
+          <p>N/A (gasoline).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Top Speed</h3>
+          <p>189 mph (Turbo GT).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Battery</h3>
+          <p>N/A.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Charging</h3>
+          <p>N/A.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="cayenne.js"></script>
+</body>
+</html>

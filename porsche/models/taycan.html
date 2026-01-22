@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porsche Taycan - Specifications & Details</title>
+  <link rel="stylesheet" href="taycan.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Taycan navigation">
+      <div class="nav-brand">Porsche Taycan</div>
+      <ul class="nav-links">
+        <li><button id="goBackBtn" tabindex="0" aria-label="Go back to Porsche homepage">Go Back</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Taycan hero video">
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="../videos/taycan-poster.jpg"
+        tabindex="-1"
+      >
+        <source src="../videos/taycan.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="overlay"></div>
+      <h1 class="hero-title">Porsche Taycan</h1>
+    </section>
+
+    <!-- Description Section -->
+    <section class="description" aria-label="Taycan description">
+      <h2>About the Taycan</h2>
+      <p>The Porsche Taycan is the first all-electric sports car from Porsche, combining electric performance with the brand's legendary driving dynamics. It delivers instant torque, rapid acceleration, and a range that makes it suitable for everyday driving while maintaining the thrill of a Porsche.</p>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs" aria-label="Taycan specifications">
+      <h2>Specifications</h2>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <h3>Engine & Power</h3>
+          <p>Electric motors (front and rear), up to 750 hp (Taycan Turbo S).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Acceleration</h3>
+          <p>0-60 mph in 2.6 seconds (Turbo S).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Range</h3>
+          <p>Up to 250 miles (EPA estimate).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Top Speed</h3>
+          <p>140 mph (electronically limited).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Battery</h3>
+          <p>93.4 kWh lithium-ion battery.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Charging</h3>
+          <p>DC fast charging up to 270 kW.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="taycan.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porsche Macan - Specifications & Details</title>
+  <link rel="stylesheet" href="macan.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Macan navigation">
+      <div class="nav-brand">Porsche Macan</div>
+      <ul class="nav-links">
+        <li><button id="goBackBtn" tabindex="0" aria-label="Go back to Porsche homepage">Go Back</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Macan hero video">
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="../videos/macan-poster.jpg"
+        tabindex="-1"
+      >
+        <source src="../videos/macan.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="overlay"></div>
+      <h1 class="hero-title">Porsche Macan</h1>
+    </section>
+
+    <!-- Description Section -->
+    <section class="description" aria-label="Macan description">
+      <h2>About the Macan</h2>
+      <p>The Porsche Macan is a compact luxury SUV that combines agility and power. Ideal for urban driving, it features advanced technology and a sporty interior.</p>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs" aria-label="Macan specifications">
+      <h2>Specifications</h2>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <h3>Engine & Power</h3>
+          <p>Turbocharged 2.0L 4-cylinder, 261 hp (base); up to 3.0L V6 twin-turbo, 434 hp (Turbo).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Acceleration</h3>
+          <p>0-60 mph in 4.1 seconds (Turbo).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Range</h3>
+          <p>N/A (gasoline).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Top Speed</h3>
+          <p>155 mph (Turbo).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Battery</h3>
+          <p>N/A.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Charging</h3>
+          <p>N/A.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="macan.js"></script>
+</body>
+</html>

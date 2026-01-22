@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porsche 718 Cayman - Specifications & Details</title>
+  <link rel="stylesheet" href="718cayman.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" role="navigation" aria-label="718 Cayman navigation">
+      <div class="nav-brand">Porsche 718 Cayman</div>
+      <ul class="nav-links">
+        <li><button id="goBackBtn" tabindex="0" aria-label="Go back to Porsche homepage">Go Back</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="718 Cayman hero video">
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="../videos/718cayman-poster.jpg"
+        tabindex="-1"
+      >
+        <source src="../videos/718cayman.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="overlay"></div>
+      <h1 class="hero-title">Porsche 718 Cayman</h1>
+    </section>
+
+    <!-- Description Section -->
+    <section class="description" aria-label="718 Cayman description">
+      <h2>About the 718 Cayman</h2>
+      <p>The Porsche 718 Cayman is a mid-engine sports car inspired by racing heritage. With its boxer engine and lightweight design, it delivers pure driving excitement.</p>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs" aria-label="718 Cayman specifications">
+      <h2>Specifications</h2>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <h3>Engine & Power</h3>
+          <p>Turbocharged 2.0L flat-4, 300 hp (Cayman); up to 4.0L flat-6, 493 hp (Cayman GT4).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Acceleration</h3>
+          <p>0-60 mph in 4.0 seconds (Cayman S).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Range</h3>
+          <p>N/A (gasoline).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Top Speed</h3>
+          <p>193 mph (Cayman GT4).</p>
+        </div>
+        <div class="spec-item">
+          <h3>Battery</h3>
+          <p>N/A.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Charging</h3>
+          <p>N/A.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="718cayman.js"></script>
+</body>
+</html>
