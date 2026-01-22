@@ -1,0 +1,780 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Header Styles */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 0;
+    z-index: 1000;
+}
+
+.nav-cont {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-child1 .logo {
+    height: 40px;
+}
+
+.nav-child2a .navbar-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-child2a .nav-link {
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-child2a .nav-link:hover,
+.nav-child2a .nav-link.active {
+    color: #007bff;
+}
+
+.nav-child3 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.account {
+    font-size: 24px;
+    color: #333;
+}
+
+.sign {
+    background-color: #222a2f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sign:hover {
+    background-color: #3a4a52;
+}
+
+/* Hamburger Menu Styles */
+.nav-child2b {
+    display: none;
+}
+
+.hamburger-icon {
+    width: 30px;
+    height: 20px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.icon-1, .icon-2, .icon-3 {
+    height: 3px;
+    width: 100%;
+    background-color: #333;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.gap .icon-1 {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.gap .icon-2 {
+    opacity: 0;
+}
+
+.gap .icon-3 {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+#nav {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    width: 250px;
+    height: calc(100vh - 70px);
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1000;
+    padding: 20px;
+}
+
+#nav.show {
+    right: 0;
+}
+
+.ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.li a {
+    display: block;
+    padding: 10px 0;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+    transition: color 0.3s;
+}
+
+.li a:hover {
+    color: #007bff;
+}
+
+/* Front Page Styles */
+.front {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 20px 50px;
+    overflow: hidden;
+}
+
+.back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.front-child1 {
+    flex: 1;
+    max-width: 600px;
+    z-index: 1;
+}
+
+.front-child1 h1 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    color: #222a2f;
+    line-height: 1.2;
+}
+
+.nova {
+    color: #007bff;
+}
+
+.order, .view {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-right: 15px;
+    margin-bottom: 15px;
+}
+
+.order {
+    background-color: #007bff;
+    color: white;
+}
+
+.order:hover {
+    background-color: #0056b3;
+}
+
+.view {
+    background-color: transparent;
+    color: #222a2f;
+    border: 2px solid #222a2f;
+}
+
+.view:hover {
+    background-color: #222a2f;
+    color: white;
+}
+
+.front-child2 {
+    flex: 1;
+    position: relative;
+    height: 400px;
+}
+
+.car {
+    position: absolute;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.car1 {
+    width: 300px;
+    top: 0;
+    right: 100px;
+    z-index: 2;
+}
+
+.car2 {
+    width: 250px;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+}
+
+.car:hover {
+    transform: translateY(-10px);
+}
+
+/* Products Section */
+.products {
+    position: relative;
+    padding: 80px 20px;
+}
+
+.back2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.05;
+}
+
+.cars1-topic, .cars2-topic {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.cars1-topic h1, .cars2-topic h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #222a2f;
+}
+
+.cars1-topic p, .cars2-topic p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cars1-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cars1-main-child, .cars2-main-child, .cars3-main-child {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.cars1-main-child:hover, .cars2-main-child:hover, .cars3-main-child:hover {
+    transform: translateY(-10px);
+}
+
+.car-cont1 {
+    height: 200px;
+    overflow: hidden;
+}
+
+.f1-car, .f2-car, .f3-car {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.car-cont2 {
+    padding: 20px;
+}
+
+.car-cont2 h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #222a2f;
+}
+
+.car-info-cont {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.car-cont2 ul {
+    margin: 15px 0;
+}
+
+.car-cont2 li {
+    padding: 5px 0;
+    color: #666;
+    border-bottom: 1px solid #eee;
+}
+
+.feature-btn {
+    background-color: #222a2f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.feature-btn:hover {
+    background-color: #3a4a52;
+}
+
+.feature-btn.clicked {
+    background-color: #007bff;
+}
+
+/* Booking Section */
+.book {
+    background-color: #f8f9fa;
+    padding: 80px 20px;
+}
+
+.book-topic-cont {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.book-topic-cont h1 {
+    font-size: 2.5rem;
+    color: #222a2f;
+}
+
+.confirm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.book-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.topic {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.topic p {
+    font-weight: 500;
+    margin: 0;
+}
+
+.topic b {
+    color: #dc3545;
+}
+
+.box {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.date {
+    font-family: inherit;
+}
+
+.search {
+    grid-column: 1 / -1;
+    background-color: #222a2f;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+.search:hover {
+    background-color: #3a4a52;
+}
+
+.loader-cont {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #222a2f;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Reserve Modal */
+.reserve-cont {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.reserve {
+    background: white;
+    border-radius: 10px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.reserve-child1 {
+    background-color: #222a2f;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.reserve-child2 {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.reserve-child2 > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.upon_msg {
+    font-weight: 500;
+    margin: 0;
+}
+
+.reserve-child3 {
+    display: flex;
+    padding: 20px;
+    gap: 30px;
+}
+
+.res-info-cont {
+    flex: 1;
+}
+
+.res-info-cont > p {
+    font-weight: 500;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.info-div1 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.info-div2 p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+}
+
+.p-info {
+    font-size: 1rem;
+    color: #222a2f;
+    margin: 5px 0 0 0;
+}
+
+.res-car {
+    flex: 1;
+    text-align: center;
+}
+
+.res-car > div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.res-car img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.reserve-child4 {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+.reserve-btn {
+    padding: 10px 20px;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #222a2f;
+    color: white;
+    padding: 50px 20px 20px;
+}
+
+.footer-childs {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.footer-childs h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-childs p {
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.footer-childs a {
+    display: block;
+    margin-bottom: 10px;
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.footer-childs a:hover {
+    color: white;
+}
+
+.info-cont {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.info-cont i {
+    font-size: 1.5rem;
+    color: #007bff;
+    width: 30px;
+}
+
+.social-cont {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-cont i {
+    font-size: 1.5rem;
+    color: #ccc;
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+.social-cont i:hover {
+    color: white;
+}
+
+.footer-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.footer-form input[type="email"] {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+.footer-form input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.confirm-cont {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.copy {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .nav-child2a {
+        display: none;
+    }
+    
+    .nav-child2b {
+        display: block;
+    }
+    
+    .front {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .front-child1 {
+        margin-bottom: 50px;
+    }
+    
+    .front-child1 h1 {
+        font-size: 2.5rem;
+    }
+    
+    .reserve-child3 {
+        flex-direction: column;
+    }
+    
+    .cars1-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .front-child1 h1 {
+        font-size: 2rem;
+    }
+    
+    .cars1-topic h1, .cars2-topic h1 {
+        font-size: 2rem;
+    }
+    
+    .book-topic-cont h1 {
+        font-size: 2rem;
+    }
+    
+    .footer-form {
+        flex-direction: column;
+    }
+    
+    .reserve {
+        margin: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .nav-cont {
+        padding: 0 10px;
+    }
+    
+    .front-child1 h1 {
+        font-size: 1.8rem;
+    }
+    
+    .order, .view {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+    }
+    
+    .book-form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
