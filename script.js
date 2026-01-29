@@ -64,9 +64,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Click or Enter/Space key to navigate
-    card.addEventListener('click', () => {
-      window.location.href = `/${brand}/${brand}.html`;
-    });
+    if (brand === 'porsche') {
+      card.addEventListener('click', () => {
+        window.location.href = `./porsche/porsche.html`;
+      });
+    } else if (brand === 'mclaren') {
+      card.addEventListener('click', () => {
+        window.location.href = `./McLaren/index.html`;
+      });
+    } else if (brand === 'bmw') {
+      card.addEventListener('click', () => {
+        window.location.href = `./bmw/HomePage.php`;
+      });
+    }
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();

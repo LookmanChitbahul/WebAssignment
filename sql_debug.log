@@ -1,0 +1,6 @@
+[2026-01-29 22:50:44] REQUEST_URI: /WebAssignment/WebAssignment/back-end/book_test_drive.php
+SQL: --- Database Connection Established ---
+[2026-01-29 22:50:44] REQUEST_URI: /WebAssignment/WebAssignment/back-end/book_test_drive.php
+SQL: INSERT INTO test_drive (brand, name, email, phone, model, date, time, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
+[2026-01-29 22:50:44] REQUEST_URI: /WebAssignment/WebAssignment/back-end/book_test_drive.php
+SQL: INSERT INTO porsche_testdrive (fullname, email, phone, test_date, test_time) VALUES (?, ?, ?, ?, ?)
