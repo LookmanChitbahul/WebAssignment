@@ -1,87 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Multi-Brand Car Website</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <header>
     <nav class="navbar" role="navigation" aria-label="Main navigation">
       <div class="nav-brand">Car Brands</div>
       <ul class="nav-links">
-        <li><a href="signin.html" tabindex="0">Sign-In</a></li>
+        <li><a href="back-end/loginPage.php" tabindex="0">Sign-In</a></li>
         <li><a href="about.html" tabindex="0">About Us</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-label="Brand introduction video">
-      <video
-        id="background-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="videos/all-brands-poster.jpg"
-        tabindex="-1"
-      >
-        <source src="videos/all-brands.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+    <section class="hero" aria-label="Car rental hero section">
+
       <div class="overlay"></div>
+      <div class="hero-content">
+        <h1>Luxury Car Rental</h1>
+        <p>Discover Premium Vehicles for Your Journey</p>
+      </div>
     </section>
 
     <section class="brand-cards" aria-label="Car brand selection">
-      <div
-        class="brand-card"
-        data-brand="porsche"
-        tabindex="0"
-        role="button"
-        aria-pressed="false"
-        aria-label="Porsche brand"
-      >
+      <a href="porsche/porsche.php" class="brand-card" tabindex="0">
         <img src="images/porsche-thumb.jpg" alt="Porsche logo" />
         <h3>Porsche</h3>
-      </div>
-      <div
-        class="brand-card"
-        data-brand="rollsroyce"
-        tabindex="0"
-        role="button"
-        aria-pressed="false"
-        aria-label="Rolls-Royce brand"
-      >
+      </a>
+      <a href="rollsroyce/index1.php" class="brand-card" tabindex="0">
         <img src="images/rollsroyce-thumb.jpg" alt="Rolls-Royce logo" />
         <h3>Rolls-Royce</h3>
-      </div>
-      <div
-        class="brand-card"
-        data-brand="mclaren"
-        tabindex="0"
-        role="button"
-        aria-pressed="false"
-        aria-label="McLaren brand"
-      >
+      </a>
+      <a href="McLaren/index.php" class="brand-card" tabindex="0">
         <img src="images/mclaren-thumb.jpg" alt="McLaren logo" />
         <h3>McLaren</h3>
-      </div>
-      <div
-        class="brand-card"
-        data-brand="bmw"
-        tabindex="0"
-        role="button"
-        aria-pressed="false"
-        aria-label="BMW brand"
-      >
+      </a>
+      <a href="bmw/HomePage.php" class="brand-card" tabindex="0">
         <img src="images/bmw-thumb.jpg" alt="BMW logo" />
         <h3>BMW</h3>
-      </div>
+      </a>
     </section>
   </main>
 
   <script src="script.js"></script>
 </body>
+
 </html>

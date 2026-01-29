@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     rentFormMessage.textContent = '';
     const formData = new FormData(rentForm);
+    formData.append('brand', 'porsche');
 
     fetch(rentForm.action, {
       method: 'POST',
@@ -122,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     testDriveFormMessage.textContent = '';
     const formData = new FormData(testDriveForm);
+    formData.append('brand', 'porsche');
 
     fetch(testDriveForm.action, {
       method: 'POST',

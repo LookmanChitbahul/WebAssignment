@@ -1,6 +1,6 @@
 // main.js - Complete JavaScript for Nova Cars McLaren Dealership
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeWebsite();
 });
 
@@ -19,14 +19,14 @@ function initializeWebsite() {
 function initializeHamburgerMenu() {
     const hamburgerIcon = document.getElementById('icon');
     const nav = document.getElementById('nav');
-    
+
     if (hamburgerIcon && nav) {
-        hamburgerIcon.addEventListener('click', function() {
+        hamburgerIcon.addEventListener('click', function () {
             this.classList.toggle('gap');
             nav.classList.toggle('show');
         });
     }
-    
+
     // Close mobile menu when clicking on a link
     const navLinks = document.querySelectorAll('#nav a');
     navLinks.forEach(link => {
@@ -42,20 +42,20 @@ function initializeForms() {
     // Subscription form handler
     const subscriptionForm = document.getElementById('subscribeForm');
     const subscriptionConfirm = document.getElementById('subscribeConfirm');
-    
+
     if (subscriptionForm && subscriptionConfirm) {
-        subscriptionForm.addEventListener('submit', function(e) {
+        subscriptionForm.addEventListener('submit', function (e) {
             e.preventDefault();
             handleSubscription(this);
         });
     }
-    
+
     // Contact form handler
     const contactForm = document.getElementById('contactForm');
     const contactConfirm = document.getElementById('contactConfirm');
-    
+
     if (contactForm && contactConfirm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
             handleContactForm(this);
         });
@@ -66,140 +66,140 @@ function initializeForms() {
 function handleSubscription(form) {
     const formData = new FormData(form);
     const confirmElement = document.getElementById('subscribeConfirm');
-    
+
     // Simple validation
     const email = formData.get('email');
     if (!isValidEmail(email)) {
         showNotification('Please enter a valid email address.', 'error');
         return;
     }
-    
+
     // Show loading state
     const submitBtn = form.querySelector('input[type="submit"]');
     const originalText = submitBtn.value;
     submitBtn.value = 'Subscribing...';
     submitBtn.disabled = true;
-    
+
     fetch('subscribe.php', {
         method: 'POST',
         body: formData
     })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            if (confirmElement) {
-                confirmElement.style.display = 'flex';
-                setTimeout(() => {
-                    confirmElement.style.display = 'none';
-                }, 3000);
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                if (confirmElement) {
+                    confirmElement.style.display = 'flex';
+                    setTimeout(() => {
+                        confirmElement.style.display = 'none';
+                    }, 3000);
+                } else {
+                    showNotification(data.message, 'success');
+                }
+                form.reset();
             } else {
-                showNotification(data.message, 'success');
+                showNotification(data.message, 'error');
             }
-            form.reset();
-        } else {
-            showNotification(data.message, 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification('An error occurred. Please try again.', 'error');
-    })
-    .finally(() => {
-        submitBtn.value = originalText;
-        submitBtn.disabled = false;
-    });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('An error occurred. Please try again.', 'error');
+        })
+        .finally(() => {
+            submitBtn.value = originalText;
+            submitBtn.disabled = false;
+        });
 }
 
 // Contact Form Handler
 function handleContactForm(form) {
     const formData = new FormData(form);
     const confirmElement = document.getElementById('contactConfirm');
-    
+
     // Basic validation
     const name = formData.get('user_name');
     const email = formData.get('user_email');
     const message = formData.get('message');
-    
+
     if (!name || !email || !message) {
         showNotification('Please fill out all required fields.', 'error');
         return;
     }
-    
+
     if (!isValidEmail(email)) {
         showNotification('Please enter a valid email address.', 'error');
         return;
     }
-    
+
     // Show loading state
     const submitBtn = form.querySelector('input[type="submit"]');
     const originalText = submitBtn.value;
     submitBtn.value = 'Sending...';
     submitBtn.disabled = true;
-    
+
     fetch('contact_form.php', {
         method: 'POST',
         body: formData
     })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            if (confirmElement) {
-                confirmElement.style.display = 'flex';
-                setTimeout(() => {
-                    confirmElement.style.display = 'none';
-                }, 3000);
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                if (confirmElement) {
+                    confirmElement.style.display = 'flex';
+                    setTimeout(() => {
+                        confirmElement.style.display = 'none';
+                    }, 3000);
+                } else {
+                    showNotification(data.message, 'success');
+                }
+                form.reset();
             } else {
-                showNotification(data.message, 'success');
+                showNotification(data.message, 'error');
             }
-            form.reset();
-        } else {
-            showNotification(data.message, 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification('An error occurred. Please try again.', 'error');
-    })
-    .finally(() => {
-        submitBtn.value = originalText;
-        submitBtn.disabled = false;
-    });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('An error occurred. Please try again.', 'error');
+        })
+        .finally(() => {
+            submitBtn.value = originalText;
+            submitBtn.disabled = false;
+        });
 }
 
 // Vehicle Tabs Functionality
 function initializeVehicleTabs() {
     const tabButtons = document.querySelectorAll('.tab-btns');
     const vehicleTypes = document.querySelectorAll('.type');
-    
+
     if (tabButtons.length > 0 && vehicleTypes.length > 0) {
         tabButtons.forEach(button => {
-            button.addEventListener('click', function() {
+            button.addEventListener('click', function () {
                 // Remove active class from all buttons
                 tabButtons.forEach(btn => {
                     btn.classList.remove('tab-clicked');
                 });
-                
+
                 // Add active class to clicked button
                 this.classList.add('tab-clicked');
-                
+
                 // Get the target type
                 const targetType = this.getAttribute('data-type');
-                
+
                 // Hide all vehicle types
                 vehicleTypes.forEach(type => {
                     type.classList.remove('active');
                 });
-                
+
                 // Show the target vehicle type
                 const targetElement = document.querySelector(`.${targetType}`);
                 if (targetElement) {
                     targetElement.classList.add('active');
-                    
+
                     // Smooth scroll to the section
                     setTimeout(() => {
-                        targetElement.scrollIntoView({ 
-                            behavior: 'smooth', 
-                            block: 'start' 
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
                         });
                     }, 100);
                 }
@@ -210,28 +210,28 @@ function initializeVehicleTabs() {
 
 // Navigation Active State
 function setActiveNavigation() {
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPage = window.location.pathname.split('/').pop() || 'index.php';
     const navLinks = document.querySelectorAll('.nav-link');
     const mobileNavLinks = document.querySelectorAll('#nav a');
-    
+
     // Update desktop navigation
     navLinks.forEach(link => {
         const linkHref = link.getAttribute('href');
-        if (currentPage === linkHref || 
-            (currentPage === '' && linkHref === 'index.html') ||
-            (currentPage === 'index.html' && linkHref === 'index.html')) {
+        if (currentPage === linkHref ||
+            (currentPage === '' && linkHref === 'index.php') ||
+            (currentPage === 'index.php' && linkHref === 'index.php')) {
             link.classList.add('active');
         } else {
             link.classList.remove('active');
         }
     });
-    
+
     // Update mobile navigation
     mobileNavLinks.forEach(link => {
         const linkHref = link.getAttribute('href');
-        if (currentPage === linkHref || 
-            (currentPage === '' && linkHref === 'index.html') ||
-            (currentPage === 'index.html' && linkHref === 'index.html')) {
+        if (currentPage === linkHref ||
+            (currentPage === '' && linkHref === 'index.php') ||
+            (currentPage === 'index.php' && linkHref === 'index.php')) {
             link.classList.add('active');
         } else {
             link.classList.remove('active');
@@ -244,15 +244,15 @@ function initializeSmoothScrolling() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            
+
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
-            
+
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 const headerHeight = document.querySelector('.navbar')?.offsetHeight || 70;
                 const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-                
+
                 window.scrollTo({
                     top: targetPosition,
                     behavior: 'smooth'
@@ -265,7 +265,7 @@ function initializeSmoothScrolling() {
 // Date Restrictions for Forms
 function initializeDateRestrictions() {
     const today = new Date().toISOString().split('T')[0];
-    
+
     // Set min dates for all date inputs
     document.querySelectorAll('input[type="date"]').forEach(input => {
         input.min = today;
@@ -316,7 +316,7 @@ function openBookForm() {
 function openBookFormWithCar(carModel) {
     document.getElementById("bookForm").style.display = "flex";
     document.body.style.overflow = "hidden";
-    
+
     if (carModel) {
         document.getElementById("car").value = carModel;
     }
@@ -354,7 +354,7 @@ function submitBookForm() {
 
     // Create form data
     const formData = new FormData();
-    formData.append('name', name);
+    formData.append('fullname', name);
     formData.append('email', email);
     formData.append('phone', phone);
     formData.append('date', date);
@@ -369,27 +369,27 @@ function submitBookForm() {
     submitBtn.disabled = true;
 
     // Send AJAX request to PHP
-    fetch('book_test_drive.php', {
+    fetch('../back-end/book_test_drive.php', {
         method: 'POST',
         body: formData
     })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            showNotification(`Thank you, ${name}! ${data.message}`, 'success');
-            closeBookForm();
-        } else {
-            showNotification(data.message, 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification('An error occurred. Please try again.', 'error');
-    })
-    .finally(() => {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-    });
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification(`Thank you, ${name}! ${data.message}`, 'success');
+                closeBookForm();
+            } else {
+                showNotification(data.message, 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('An error occurred. Please try again.', 'error');
+        })
+        .finally(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        });
 }
 
 // Rent a Car Form Functions
@@ -401,7 +401,7 @@ function openRentForm() {
 function openRentFormWithCar(carModel) {
     document.getElementById("rentForm").style.display = "flex";
     document.body.style.overflow = "hidden";
-    
+
     if (carModel) {
         document.getElementById("rentCar").value = carModel;
     }
@@ -422,7 +422,7 @@ function submitRentForm() {
     const startDate = document.getElementById("rentStart").value;
     const endDate = document.getElementById("rentEnd").value;
     const brand = "McLaren";
-    
+
     if (!name || !email || !phone || !car || !color || !startDate || !endDate) {
         showNotification('Please fill out all fields.', 'error');
         return;
@@ -445,7 +445,7 @@ function submitRentForm() {
 
     // Create form data
     const formData = new FormData();
-    formData.append('name', name);
+    formData.append('fullname', name);
     formData.append('email', email);
     formData.append('phone', phone);
     formData.append('model', car);
@@ -461,27 +461,27 @@ function submitRentForm() {
     submitBtn.disabled = true;
 
     // Send AJAX request to PHP
-    fetch('rent_car.php', {
+    fetch('../back-end/rent_car.php', {
         method: 'POST',
         body: formData
     })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            showNotification(`Thank you, ${name}! ${data.message}`, 'success');
-            closeRentForm();
-        } else {
-            showNotification(data.message, 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification('An error occurred. Please try again.', 'error');
-    })
-    .finally(() => {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-    });
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification(`Thank you, ${name}! ${data.message}`, 'success');
+                closeRentForm();
+            } else {
+                showNotification(data.message, 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('An error occurred. Please try again.', 'error');
+        })
+        .finally(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        });
 }
 
 // Utility Functions
@@ -561,13 +561,13 @@ function showNotification(message, type = 'info') {
 }
 
 // Close popups when clicking outside
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     // Book form
     const bookForm = document.getElementById('bookForm');
     if (bookForm && e.target === bookForm) {
         closeBookForm();
     }
-    
+
     // Rent form
     const rentForm = document.getElementById('rentForm');
     if (rentForm && e.target === rentForm) {
@@ -576,7 +576,7 @@ document.addEventListener('click', function(e) {
 });
 
 // Close popups with Escape key
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
         closeBookForm();
         closeRentForm();
