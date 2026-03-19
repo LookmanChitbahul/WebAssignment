@@ -13,6 +13,7 @@ function initializeWebsite() {
     checkLoginStatus();
     initializeSmoothScrolling();
     initializeDateRestrictions();
+    loadFAQ(); //this was needed for the FAQ
 }
 
 // Hamburger Menu Functionality
@@ -592,3 +593,36 @@ window.openRentForm = openRentForm;
 window.openRentFormWithCar = openRentFormWithCar;
 window.closeRentForm = closeRentForm;
 window.submitRentForm = submitRentForm;
+
+// FAQ Dynamic Loader
+function loadFAQ() {
+    const faqContainer = document.getElementById('faq-container');
+    if (!faqContainer) return; // Only run on pages that have the FAQ container
+
+    fetch('faq_loader.php?ajax=load_faq')
+        .then(response => response.json())
+        .then(data => {
+            const spinner = document.getElementById('faq-loader-spinner');
+            if (spinner) spinner.style.display = 'none';
+
+            if (data.success) {
+                faqContainer.innerHTML = data.html;
+            } else {
+                faqContainer.innerHTML = `
+                    <div class="alert alert-danger text-center">
+                        Failed to load FAQ: ${data.message}
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Error loading FAQ:', error);
+            const spinner = document.getElementById('faq-loader-spinner');
+            if (spinner) spinner.style.display = 'none';
+            faqContainer.innerHTML = `
+                <div class="alert alert-danger text-center">
+                    Error loading FAQ. Please try again later.
+                </div>
+            `;
+        });
+}

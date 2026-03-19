@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="faq.xsl"?>
+<faq>
+    <!-- this is for the xml woohooo-->
+    <category name="general">
+        <question id="q1">
+            <q>What McLaren models do you currently have available?</q>
+            <a>We offer the complete McLaren lineup including the Artura, 750S, GT series, and
+                limited edition models. Our inventory includes both new and certified pre-owned
+                McLaren vehicles.</a>
+        </question>
+        <question id="q2">
+            <q>Do you offer McLaren Special Operations (MSO) customization?</q>
+            <a>Yes, as an authorized McLaren dealership, we provide full access to MSO services for
+                bespoke customization, including unique paint colors, interior materials, and
+                performance enhancements.</a>
+        </question>
+    </category>
+
+    <category name="service">
+        <question id="q3">
+            <q>What warranty and service packages are available?</q>
+            <a>All new McLarens come with a 3-year unlimited mileage warranty. We also offer
+                extended warranty options and comprehensive service packages maintained by
+                McLaren-certified technicians.</a>
+        </question>
+        <question id="q4">
+            <q>Can I schedule a test drive for a McLaren?</q>
+            <a>Absolutely! We offer exclusive test drive experiences by appointment. Contact our
+                sales team to schedule your personalized McLaren driving experience.</a>
+        </question>
+    </category>
+
+    <category name="financing">
+        <question id="q5">
+            <q>Do you offer financing for McLaren purchases?</q>
+            <a>Yes, we work with exclusive financial partners who specialize in luxury and supercar
+                financing. Our finance team will create a customized plan that fits your
+                requirements.</a>
+        </question>
+    </category>
+</faq>

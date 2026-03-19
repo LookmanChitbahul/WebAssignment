@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,82 +9,78 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <style>
+        /* Header Styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            z-index: 1000;
+        }
 
+        .nav-cont {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
 
+        .nav-child1 .logo {
+            height: 40px;
+        }
 
+        .nav-child2a {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
 
-/* Header Styles */
-.navbar {
-    background-color: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    padding: 15px 0;
-    z-index: 1000;
-}
+        .nav-child2a .navbar-nav {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
 
-.nav-cont {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-    position: relative;
-}
+        .nav-child2a .nav-link {
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
 
-.nav-child1 .logo {
-    height: 40px;
-}
+        .nav-child2a .nav-link:hover,
+        .nav-child2a .nav-link.active {
+            color: #007bff;
+        }
 
-.nav-child2a {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
+        .nav-child3 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
-.nav-child2a .navbar-nav {
-    display: flex;
-    gap: 25px;
-    justify-content: center;
-}
+        .account {
+            font-size: 24px;
+            color: #333;
+        }
 
-.nav-child2a .nav-link {
-    color: #333;
-    font-weight: 500;
-    transition: color 0.3s;
-}
+        .sign {
+            background-color: #222a2f;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
 
-.nav-child2a .nav-link:hover,
-.nav-child2a .nav-link.active {
-    color: #007bff;
-}
+        .sign:hover {
+            background-color: #3a4a52;
+        }
 
-.nav-child3 {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.account {
-    font-size: 24px;
-    color: #333;
-}
-
-.sign {
-    background-color: #222a2f;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.sign:hover {
-    background-color: #3a4a52;
-}
-
-/* Hamburger Menu Styles */
-.nav-child2b {
-    display: none;
-}
+        /* Hamburger Menu Styles */
+        .nav-child2b {
+            display: none;
+        }
 
 
 
@@ -91,7 +88,7 @@
 
         /* Additional styles for vehicles page */
         .vehicles-hero {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('vehicles-bg.jpg');
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('vehicles-bg.jpg');
             background-size: cover;
             background-position: center;
             color: white;
@@ -99,18 +96,18 @@
             padding: 150px 20px 80px;
             margin-top: 70px;
         }
-        
+
         .vehicles-hero h1 {
             font-size: 3.5rem;
             margin-bottom: 20px;
         }
-        
+
         .vehicles-hero p {
             font-size: 1.2rem;
             max-width: 600px;
             margin: 0 auto;
         }
-        
+
         .tab-btns-cont {
             display: flex;
             justify-content: center;
@@ -118,7 +115,7 @@
             margin: 40px 0;
             flex-wrap: wrap;
         }
-        
+
         .tab-btns {
             padding: 15px 30px;
             background: #f8f9fa;
@@ -128,28 +125,28 @@
             transition: all 0.3s;
             font-weight: 500;
         }
-        
+
         .tab-btns:hover {
             background: #e9ecef;
         }
-        
+
         .tab-btns.tab-clicked {
             background: #222a2f;
             color: white;
             border-color: #222a2f;
         }
-        
+
         .type {
             display: none;
             opacity: 0;
             transition: opacity 0.3s;
         }
-        
+
         .type.active {
             display: block;
             opacity: 1;
         }
-        
+
         .cars-main {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -158,58 +155,58 @@
             margin: 0 auto;
             padding: 0 20px;
         }
-        
+
         .cars-cont {
             background: white;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s;
         }
-        
+
         .cars-cont:hover {
             transform: translateY(-10px);
         }
-        
+
         .car-info-cont1 {
             padding: 20px;
             border-bottom: 1px solid #eee;
         }
-        
+
         .car-info-cont1 h1 {
             font-size: 1.5rem;
             margin-bottom: 10px;
             color: #222a2f;
         }
-        
-        .car-info-cont1 > div {
+
+        .car-info-cont1>div {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        
+
         .car-info-cont1 img {
             width: 20px;
             height: 20px;
         }
-        
+
         .car-info-cont1 p {
             color: #28a745;
             font-weight: 500;
             margin: 0;
         }
-        
+
         .prod {
             width: 100%;
             height: 200px;
             object-fit: contain;
             padding: 20px;
         }
-        
+
         .car-info-cont2 {
             padding: 20px;
         }
-        
+
         .car-info {
             display: flex;
             align-items: center;
@@ -217,39 +214,41 @@
             flex-wrap: wrap;
             margin-bottom: 15px;
         }
-        
-        .car-info i, .car-info img {
+
+        .car-info i,
+        .car-info img {
             color: #666;
             width: 20px;
             text-align: center;
         }
-        
+
         .car-info p {
             margin: 0;
             color: #666;
             font-size: 0.9rem;
         }
-        
+
         .price {
             text-align: center;
             margin-bottom: 15px;
         }
-        
+
         .price p {
             font-size: 1.3rem;
             font-weight: bold;
             color: #222a2f;
             margin: 0;
         }
-        
+
         /* New button styles for Book Test Drive and Rent This Car */
         .action-buttons {
             display: flex;
             gap: 10px;
             margin-top: 15px;
         }
-        
-        .book-test-drive-btn, .rent-car-btn {
+
+        .book-test-drive-btn,
+        .rent-car-btn {
             flex: 1;
             padding: 12px;
             border: none;
@@ -259,39 +258,39 @@
             transition: background-color 0.3s;
             font-size: 0.9rem;
         }
-        
+
         .book-test-drive-btn {
             background-color: #222a2f;
             color: white;
         }
-        
+
         .book-test-drive-btn:hover {
             background-color: #3a4a52;
         }
-        
+
         .rent-car-btn {
             background-color: #007bff;
             color: white;
         }
-        
+
         .rent-car-btn:hover {
             background-color: #0056b3;
         }
-        
+
         .section-divider {
             height: 2px;
             background: linear-gradient(90deg, transparent, #222a2f, transparent);
             margin: 80px 0;
         }
-        
+
         /* Additional component styles */
         .choose-us-cont {
             position: relative;
             padding: 80px 20px;
             background: #f8f9fa;
         }
-        
-        .choose-us-cont > img {
+
+        .choose-us-cont>img {
             position: absolute;
             top: 0;
             left: 0;
@@ -300,7 +299,7 @@
             object-fit: cover;
             opacity: 0.05;
         }
-        
+
         .choose-main-cont {
             display: flex;
             max-width: 1200px;
@@ -308,23 +307,23 @@
             gap: 50px;
             align-items: center;
         }
-        
+
         .choose-cont1 {
             flex: 1;
         }
-        
-        .choose-cont1 > p:first-child {
+
+        .choose-cont1>p:first-child {
             color: #007bff;
             font-weight: 500;
             margin-bottom: 10px;
         }
-        
+
         .choose-cont1 h1 {
             font-size: 2.5rem;
             margin-bottom: 20px;
             color: #222a2f;
         }
-        
+
         .choose-cont1 a {
             display: inline-block;
             background: #222a2f;
@@ -334,53 +333,59 @@
             margin-top: 20px;
             transition: background 0.3s;
         }
-        
+
         .choose-cont1 a:hover {
             background: #3a4a52;
         }
-        
+
         .choose-cont2 {
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 30px;
         }
-        
-        .choose-list-cont1, .choose-list-cont2, .choose-list-cont3 {
+
+        .choose-list-cont1,
+        .choose-list-cont2,
+        .choose-list-cont3 {
             display: flex;
             gap: 20px;
             align-items: flex-start;
         }
-        
-        .choose-list-cont1 img, .choose-list-cont2 img, .choose-list-cont3 img {
+
+        .choose-list-cont1 img,
+        .choose-list-cont2 img,
+        .choose-list-cont3 img {
             width: 60px;
             height: 60px;
             object-fit: contain;
         }
-        
-        .choose-list-cont1 h1, .choose-list-cont2 h1, .choose-list-cont3 h1 {
+
+        .choose-list-cont1 h1,
+        .choose-list-cont2 h1,
+        .choose-list-cont3 h1 {
             font-size: 1.3rem;
             margin-bottom: 10px;
             color: #222a2f;
         }
-        
+
         .testimonial {
             padding: 80px 20px;
             background: #222a2f;
             color: white;
         }
-        
+
         .testim-child1 {
             text-align: center;
             max-width: 600px;
             margin: 0 auto 50px;
         }
-        
+
         .testim-child1 h1 {
             font-size: 2.5rem;
             margin-bottom: 15px;
         }
-        
+
         .testim-child2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -388,19 +393,19 @@
             max-width: 1000px;
             margin: 0 auto;
         }
-        
+
         .testim-cont {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             padding: 30px;
             backdrop-filter: blur(10px);
         }
-        
+
         .testim-descr-cont {
             position: relative;
             margin-bottom: 30px;
         }
-        
+
         .testim-descr-cont i {
             position: absolute;
             top: -10px;
@@ -408,67 +413,68 @@
             font-size: 2rem;
             opacity: 0.3;
         }
-        
+
         .photo-cont {
             display: flex;
             align-items: center;
             gap: 15px;
         }
-        
-        .photo, .photo2 {
+
+        .photo,
+        .photo2 {
             width: 60px;
             height: 60px;
             border-radius: 50%;
             object-fit: cover;
         }
-        
+
         .name {
             font-weight: bold;
             margin: 0;
         }
-        
+
         .profess {
             color: #ccc;
             margin: 5px 0;
         }
-        
+
         .faq {
             padding: 80px 20px;
             background: #f8f9fa;
         }
-        
+
         .faq-title-cont {
             text-align: center;
             max-width: 600px;
             margin: 0 auto 50px;
         }
-        
+
         .faq-title-cont h3 {
             font-size: 2rem;
             margin-bottom: 15px;
             color: #222a2f;
         }
-        
+
         .accordion-cont {
             max-width: 800px;
             margin: 0 auto;
         }
-        
+
         .accordion-button:not(.collapsed) {
             background-color: #222a2f !important;
             color: white !important;
         }
-        
+
         .accordion-button:not(.collapsed)::after {
             filter: brightness(0) invert(1);
         }
-        
+
         .mobile {
             padding: 80px 20px;
             background: linear-gradient(135deg, #222a2f 0%, #3a4a52 100%);
             color: white;
         }
-        
+
         .down-grid-cont {
             display: flex;
             max-width: 1200px;
@@ -476,29 +482,29 @@
             align-items: center;
             gap: 50px;
         }
-        
+
         .download-cont {
             flex: 1;
         }
-        
+
         .download-cont h1 {
             font-size: 2.5rem;
             margin-bottom: 15px;
         }
-        
+
         .btn-cont {
             display: flex;
             gap: 15px;
             margin-top: 30px;
             flex-wrap: wrap;
         }
-        
+
         .btn-cont button {
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             color: white;
             padding: 12px 20px;
             border-radius: 8px;
@@ -506,38 +512,39 @@
             transition: background 0.3s;
             backdrop-filter: blur(10px);
         }
-        
+
         .btn-cont button:hover {
-            background: rgba(255,255,255,0.2);
+            background: rgba(255, 255, 255, 0.2);
         }
-        
+
         .btn-cont button i {
             font-size: 1.5rem;
         }
-        
+
         .btn-cont button img {
             width: 20px;
             height: 20px;
         }
-        
+
         .btn-cont button div p:first-child {
             font-size: 0.8rem;
             margin: 0;
         }
-        
+
         .btn-cont button div p:last-child {
             font-size: 1rem;
             font-weight: bold;
             margin: 0;
         }
-        
+
         .mobile-img {
             flex: 1;
             max-width: 400px;
         }
-        
+
         /* Popup form styles */
-        .popup-book, .popup-rent {
+        .popup-book,
+        .popup-rent {
             display: none;
             position: fixed;
             top: 0;
@@ -549,8 +556,9 @@
             justify-content: center;
             align-items: center;
         }
-        
-        .form-button-container, .form-rent-container {
+
+        .form-button-container,
+        .form-rent-container {
             background: white;
             padding: 30px;
             border-radius: 10px;
@@ -559,15 +567,18 @@
             position: relative;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
-        
-        .form-button-container h2, .form-rent-container h2 {
+
+        .form-button-container h2,
+        .form-rent-container h2 {
             margin-bottom: 20px;
             text-align: center;
             color: #222a2f;
         }
-        
-        .form-button-container input, .form-rent-container input,
-        .form-button-container select, .form-rent-container select {
+
+        .form-button-container input,
+        .form-rent-container input,
+        .form-button-container select,
+        .form-rent-container select {
             width: 100%;
             padding: 12px;
             margin: 10px 0;
@@ -575,8 +586,9 @@
             border-radius: 5px;
             font-size: 1rem;
         }
-        
-        .form-button-container button, .form-rent-container button {
+
+        .form-button-container button,
+        .form-rent-container button {
             background-color: #222a2f;
             color: white;
             border: none;
@@ -588,11 +600,12 @@
             margin-top: 10px;
             transition: background-color 0.3s;
         }
-        
-        .form-button-container button:hover, .form-rent-container button:hover {
+
+        .form-button-container button:hover,
+        .form-rent-container button:hover {
             background-color: #3a4a52;
         }
-        
+
         .close {
             position: absolute;
             top: 15px;
@@ -602,50 +615,52 @@
             color: #222a2f;
             font-weight: bold;
         }
-        
+
         .close:hover {
             color: #007bff;
         }
-        
+
         @media (max-width: 992px) {
-            .choose-main-cont, .down-grid-cont {
+
+            .choose-main-cont,
+            .down-grid-cont {
                 flex-direction: column;
             }
-            
+
             .vehicles-hero h1 {
                 font-size: 2.5rem;
             }
-            
+
             .cars-main {
                 grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             }
         }
-        
+
         @media (max-width: 768px) {
             .vehicles-hero {
                 padding: 120px 20px 60px;
             }
-            
+
             .vehicles-hero h1 {
                 font-size: 2rem;
             }
-            
+
             .tab-btns-cont {
                 flex-direction: column;
                 align-items: center;
             }
-            
+
             .tab-btns {
                 width: 200px;
                 text-align: center;
             }
-            
+
             .car-info-cont2 {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 15px;
             }
-            
+
             .action-buttons {
                 flex-direction: column;
             }
@@ -691,19 +706,21 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <nav class="navbar navbar-expand-sm fixed-top">
         <div class="container-fluid nav-cont">
             <div class="nav-child1">
                 <a class="navbar-brand" href="index.html">
-                    <img class="logo logo1" src="images\Logo.jpg" alt="Nova Logo" >
-                    
+                    <img class="logo logo1" src="images\Logo.jpg" alt="Nova Logo">
+
                 </a>
             </div>
 
             <div class="nav-child2a">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavDropdown">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -721,8 +738,8 @@
                         <li class="nav-item">
                             <a class="nav-link active" href="contact.html">Contact</a>
                         </li>
-                        
-                        
+
+
                     </ul>
                 </div>
             </div>
@@ -747,582 +764,680 @@
                         <li class="li li5">
                             <a href="contact.html">Contact</a>
                         </li>
-                        
-                        
+
+
                     </ul>
                 </div>
             </div>
 
-            
+
         </div>
     </nav>
 
     <!-- Vehicles Hero Section -->
     <div class="vehicles-hero">
         <h1>McLaren Collection</h1>
-        <p>Discover the ultimate driving experience with our exclusive collection of McLaren supercars and hypercars.</p>
+        <p>Discover the ultimate driving experience with our exclusive collection of McLaren supercars and hypercars.
+        </p>
     </div>
 
     <!-- Vehicle Categories -->
- <div class="container-fluid py-5">
-    <div class="tab-btns-cont">
-        <div class="tab-btns tab-clicked" data-type="type-car">
-            <p>Super Series</p>
+    <div class="container-fluid py-5">
+        <div class="tab-btns-cont">
+            <div class="tab-btns tab-clicked" data-type="type-car">
+                <p>Super Series</p>
+            </div>
+            <div class="tab-btns" data-type="type-suv">
+                <p>Track Series</p>
+            </div>
+            <div class="tab-btns" data-type="type-truck">
+                <p>Heritage Series</p>
+            </div>
         </div>
-        <div class="tab-btns" data-type="type-suv">
-            <p>Track Series</p>
+
+        <!-- Super Series Section -->
+        <div class="type type-car active">
+            <div class="cars-main">
+                <!-- McLaren Artura -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren Artura</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Hybrid Performance</p>
+                        </div>
+                    </div>
+                    <img class="prod prod1" src="images\McLaren Artura.jpg" alt="McLaren Artura">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Hybrid</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>8-Speed Auto</p>
+                            <img src="images\speed.png" alt="Speed">
+                            <p>205 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$254,100</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Artura')">Book
+                                Test Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Artura')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren Artura Spider -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren Artura Spider</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Convertible Hybrid</p>
+                        </div>
+                    </div>
+                    <img class="prod prod6" src="images\McLaren Artura Spider.jpg" alt="McLaren Artura Spider">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Hybrid</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>8-Speed Auto</p>
+                            <img src="images\speed.png" alt="Speed">
+                            <p>205 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$265,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn"
+                                onclick="openBookFormWithCar('McLaren Artura Spider')">Book Test Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Artura Spider')">Rent
+                                This Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren GT -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren GT</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Grand Tourer</p>
+                        </div>
+                    </div>
+                    <img class="prod prod3" src="images\McLaren GT.jpg" alt="McLaren GT">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>203 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$209,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren GT')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren GT')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren GTS -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren GTS</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Enhanced Grand Tourer</p>
+                        </div>
+                    </div>
+                    <img class="prod prod4" src="images\McLaren GTS.jpg" alt="McLaren GTS">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>204 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$224,400</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren GTS')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren GTS')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 750S -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 750S</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Ultimate Super Series</p>
+                        </div>
+                    </div>
+                    <img class="prod prod5" src="images\McLaren 750S.jpg" alt="McLaren 750S">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>206 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$318,085</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 750S')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 750S')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 750S Spider -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 750S Spider</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Convertible Super Series</p>
+                        </div>
+                    </div>
+                    <img class="prod prod2" src="images\McLaren 750S Spider.jpg" alt="McLaren 750S Spider">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>206 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$333,040</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn"
+                                onclick="openBookFormWithCar('McLaren 750S Spider')">Book Test Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 750S Spider')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="tab-btns" data-type="type-truck">
-            <p>Heritage Series</p>
+
+        <!-- Track Series Section -->
+        <div class="type type-suv">
+            <div class="cars-main">
+                <!-- McLaren 765LT -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 765LT</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Track Focused</p>
+                        </div>
+                    </div>
+                    <img class="prod suv1" src="images\McLaren 765LT.jpg" alt="McLaren 765LT">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>205 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$382,500</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 765LT')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 765LT')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren Senna -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren Senna</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Ultimate Track Car</p>
+                        </div>
+                    </div>
+                    <img class="prod suv7" src="images\McLaren Senna.jpg" alt="McLaren Senna">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>211 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$1,000,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Senna')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Senna')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren P1 -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren P1</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Hypercar Legend</p>
+                        </div>
+                    </div>
+                    <img class="prod suv6" src="images\McLaren P1.jpg" alt="McLaren P1">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>217 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$1,150,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren P1')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren P1')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren Elva -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren Elva</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Open Cockpit</p>
+                        </div>
+                    </div>
+                    <img class="prod suv4" src="images\McLaren Elva.jpg" alt="McLaren Elva">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>203 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$1,695,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Elva')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Elva')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren W1 -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren W1</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Ultimate Hypercar</p>
+                        </div>
+                    </div>
+                    <img class="prod suv5" src="images\McLaren W1.jpg" alt="McLaren W1">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>220 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$2,000,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren W1')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren W1')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Heritage Series Section -->
+        <div class="type type-truck">
+            <div class="cars-main">
+                <!-- McLaren 650S -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 650S</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Modern Classic</p>
+                        </div>
+                    </div>
+                    <img class="prod truck1" src="images\McLaren 650S.jpg" alt="McLaren 650S">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>207 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$265,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 650S')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 650S')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 600LT -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 600LT</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Longtail Heritage</p>
+                        </div>
+                    </div>
+                    <img class="prod truck7" src="images\McLaren 600LT.jpg" alt="McLaren 600LT">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>204 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$256,500</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 600LT')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 600LT')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 720S -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 720S</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Super Series Icon</p>
+                        </div>
+                    </div>
+                    <img class="prod truck2" src="images\McLaren 720S.jpg" alt="McLaren 720S">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>212 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$310,500</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 720S')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 720S')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren MP4-12C -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren MP4-12C</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Modern McLaren Origin</p>
+                        </div>
+                    </div>
+                    <img class="prod truck4" src="images\McLaren MP4-12C.jpg" alt="McLaren MP4-12C">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>205 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$231,400</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren MP4-12C')">Book
+                                Test Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren MP4-12C')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 570S -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 570S</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Sports Series</p>
+                        </div>
+                    </div>
+                    <img class="prod truck5" src="images\McLaren 570S.jpg" alt="McLaren 570S">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>204 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$191,100</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 570S')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 570S')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 570GT -->
+                <div class="cars-cont">
+                    <div class="car-info-cont1">
+                        <h1>McLaren 570GT</h1>
+                        <div>
+                            <img src="images\charge.png" alt="Charge">
+                            <p>Grand Tourer</p>
+                        </div>
+                    </div>
+                    <img class="prod truck6" src="images\McLaren 570GT.jpg" alt="McLaren 570GT">
+                    <div class="car-info-cont2">
+                        <div class="car-info">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <p>Gasoline</p>
+                            <img src="images\auto.png" alt="Auto">
+                            <p>7-Speed Auto</p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p>
+                            <p></p> <!--space for alligning-->
+                            <img src="images\speed.png" alt="Speed">
+                            <p>204 mph</p>
+                        </div>
+                        <div class="price">
+                            <p>$195,000</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 570GT')">Book Test
+                                Drive</button>
+                            <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 570GT')">Rent This
+                                Car</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
-    <!-- Super Series Section -->
-    <div class="type type-car active">
-        <div class="cars-main">
-            <!-- McLaren Artura -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren Artura</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Hybrid Performance</p>
-                    </div>
-                </div>
-                <img class="prod prod1" src="images\McLaren Artura.jpg" alt="McLaren Artura">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Hybrid</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>8-Speed Auto</p>
-                        <img src="images\speed.png" alt="Speed">
-                        <p>205 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$254,100</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Artura')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Artura')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren Artura Spider -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren Artura Spider</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Convertible Hybrid</p>
-                    </div>
-                </div>
-                <img class="prod prod6" src="images\McLaren Artura Spider.jpg" alt="McLaren Artura Spider">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Hybrid</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>8-Speed Auto</p>
-                        <img src="images\speed.png" alt="Speed">
-                        <p>205 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$265,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Artura Spider')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Artura Spider')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren GT -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren GT</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Grand Tourer</p>
-                    </div>
-                </div>
-                <img class="prod prod3" src="images\McLaren GT.jpg" alt="McLaren GT">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>203 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$209,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren GT')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren GT')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren GTS -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren GTS</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Enhanced Grand Tourer</p>
-                    </div>
-                </div>
-                <img class="prod prod4" src="images\McLaren GTS.jpg" alt="McLaren GTS">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>204 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$224,400</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren GTS')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren GTS')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren 750S -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 750S</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Ultimate Super Series</p>
-                    </div>
-                </div>
-                <img class="prod prod5" src="images\McLaren 750S.jpg" alt="McLaren 750S">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>206 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$318,085</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 750S')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 750S')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren 750S Spider -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 750S Spider</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Convertible Super Series</p>
-                    </div>
-                </div>
-                <img class="prod prod2" src="images\McLaren 750S Spider.jpg" alt="McLaren 750S Spider">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>206 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$333,040</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 750S Spider')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 750S Spider')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Track Series Section -->
-    <div class="type type-suv">
-        <div class="cars-main">
-            <!-- McLaren 765LT -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 765LT</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Track Focused</p>
-                    </div>
-                </div>
-                <img class="prod suv1" src="images\McLaren 765LT.jpg" alt="McLaren 765LT">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>205 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$382,500</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 765LT')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 765LT')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren Senna -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren Senna</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Ultimate Track Car</p>
-                    </div>
-                </div>
-                <img class="prod suv7" src="images\McLaren Senna.jpg" alt="McLaren Senna">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>211 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$1,000,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Senna')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Senna')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren P1 -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren P1</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Hypercar Legend</p>
-                    </div>
-                </div>
-                <img class="prod suv6" src="images\McLaren P1.jpg" alt="McLaren P1">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>217 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$1,150,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren P1')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren P1')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren Elva -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren Elva</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Open Cockpit</p>
-                    </div>
-                </div>
-                <img class="prod suv4" src="images\McLaren Elva.jpg" alt="McLaren Elva">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>203 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$1,695,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren Elva')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren Elva')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren W1 -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren W1</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Ultimate Hypercar</p>
-                    </div>
-                </div>
-                <img class="prod suv5" src="images\McLaren W1.jpg" alt="McLaren W1">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>220 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$2,000,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren W1')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren W1')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Heritage Series Section -->
-    <div class="type type-truck">
-        <div class="cars-main">
-            <!-- McLaren 650S -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 650S</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Modern Classic</p>
-                    </div>
-                </div>
-                <img class="prod truck1" src="images\McLaren 650S.jpg" alt="McLaren 650S">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>207 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$265,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 650S')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 650S')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren 600LT -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 600LT</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Longtail Heritage</p>
-                    </div>
-                </div>
-                <img class="prod truck7" src="images\McLaren 600LT.jpg" alt="McLaren 600LT">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>204 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$256,500</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 600LT')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 600LT')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren 720S -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 720S</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Super Series Icon</p>
-                    </div>
-                </div>
-                <img class="prod truck2" src="images\McLaren 720S.jpg" alt="McLaren 720S">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>212 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$310,500</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 720S')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 720S')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren MP4-12C -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren MP4-12C</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Modern McLaren Origin</p>
-                    </div>
-                </div>
-                <img class="prod truck4" src="images\McLaren MP4-12C.jpg" alt="McLaren MP4-12C">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>205 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$231,400</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren MP4-12C')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren MP4-12C')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren 570S -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 570S</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Sports Series</p>
-                    </div>
-                </div>
-                <img class="prod truck5" src="images\McLaren 570S.jpg" alt="McLaren 570S">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>204 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$191,100</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 570S')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 570S')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- McLaren 570GT -->
-            <div class="cars-cont">
-                <div class="car-info-cont1">
-                    <h1>McLaren 570GT</h1>
-                    <div>
-                        <img src="images\charge.png" alt="Charge">
-                        <p>Grand Tourer</p>
-                    </div>
-                </div>
-                <img class="prod truck6" src="images\McLaren 570GT.jpg" alt="McLaren 570GT">
-                <div class="car-info-cont2">
-                    <div class="car-info">
-                        <i class="fa-solid fa-gas-pump"></i>
-                        <p>Gasoline</p>
-                        <img src="images\auto.png" alt="Auto">
-                        <p>7-Speed Auto</p>
-                        <p></p><p></p><p></p><p></p><p></p>     <!--space for alligning-->
-                        <img src="images\speed.png" alt="Speed">
-                        <p>204 mph</p>
-                    </div>
-                    <div class="price">
-                        <p>$195,000</p>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="book-test-drive-btn" onclick="openBookFormWithCar('McLaren 570GT')">Book Test Drive</button>
-                        <button class="rent-car-btn" onclick="openRentFormWithCar('McLaren 570GT')">Rent This Car</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
- </div>
 
     <!-- Additional Components -->
     <div class="section-divider"></div>
 
     <!-- Choose Us Section -->
     <div class="choose-us-cont">
-        
+
         <div class="choose-main-cont">
             <div class="choose-cont1">
                 <p>Why Choose Us</p>
                 <h1>Exclusive McLaren Dealership</h1>
                 <p>
-                    As an authorized McLaren dealership, we offer unparalleled access to the world's most advanced supercars. 
-                    Experience the perfect blend of British engineering and cutting-edge technology with our exclusive collection.
+                    As an authorized McLaren dealership, we offer unparalleled access to the world's most advanced
+                    supercars.
+                    Experience the perfect blend of British engineering and cutting-edge technology with our exclusive
+                    collection.
                 </p>
             </div>
             <div class="choose-cont2">
                 <div class="choose-list-cont1">
-                    
+
                     <div>
                         <h1>Expert Service</h1>
                         <p>
-                            Our McLaren-certified technicians provide maintenance and service using genuine parts and factory tools.
+                            Our McLaren-certified technicians provide maintenance and service using genuine parts and
+                            factory tools.
                         </p>
                     </div>
                 </div>
@@ -1330,7 +1445,8 @@
                     <div>
                         <h1>MSO Customization</h1>
                         <p>
-                            Access to McLaren Special Operations for bespoke customization and personalization of your vehicle.
+                            Access to McLaren Special Operations for bespoke customization and personalization of your
+                            vehicle.
                         </p>
                     </div>
                 </div>
@@ -1338,7 +1454,8 @@
                     <div>
                         <h1>Racing Heritage</h1>
                         <p>
-                            Benefit from over 50 years of Formula 1 racing technology and innovation in every McLaren we offer.
+                            Benefit from over 50 years of Formula 1 racing technology and innovation in every McLaren we
+                            offer.
                         </p>
                     </div>
                 </div>
@@ -1356,10 +1473,10 @@
         <div class="testim-child2">
             <div class="testim-cont">
                 <div class="testim-descr-cont">
-                    
+
                     <p>
-                        "The McLaren Artura exceeded all my expectations. 
-                        The hybrid technology combined with breathtaking performance makes every drive an event. 
+                        "The McLaren Artura exceeded all my expectations.
+                        The hybrid technology combined with breathtaking performance makes every drive an event.
                         Nova's service was impeccable from start to finish."
                     </p>
                 </div>
@@ -1377,8 +1494,8 @@
             <div class="testim-cont">
                 <div class="testim-descr-cont">
                     <p>
-                        "Their service department is outstanding. 
-                        They went above and beyond to ensure my vehicle was 
+                        "Their service department is outstanding.
+                        They went above and beyond to ensure my vehicle was
                         maintained to the highest standards."
                     </p>
                 </div>
@@ -1396,82 +1513,13 @@
         </div>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- FAQ Section - Dynamicalyy loading that sections (loaded from faq.xml via faq_loader.php) -->
     <div class="faq">
-        <div class="faq-title-cont">
-            <h3>FAQ</h3>
-            
-            <p>
-                Frequently Asked Questions about McLaren ownership and our exclusive dealership services.
-            </p>
-        </div>
-
-        <div class="accordion-cont">
-            <div class="accordion" id="faqAccordion">
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
-                            1. What McLaren models do you currently have available?
-                        </button>
-                    </h2>
-                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body">
-                            We offer the complete McLaren lineup including the Artura, 750S,
-                             GT series, and limited edition models. Our inventory includes both new
-                              and certified pre-owned McLaren vehicles.
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
-                            2. Do you offer McLaren Special Operations (MSO) customization?
-                        </button>
-                    </h2>
-                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body">
-                            Yes, as an authorized McLaren dealership, we provide full access to MSO services 
-                            for bespoke customization, including unique paint colors, interior materials, and 
-                            performance enhancements.
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
-                            3. What warranty and service packages are available?
-                        </button>
-                    </h2>
-                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body">
-                            All new McLarens come with a 3-year unlimited mileage warranty. We also offer extended warranty 
-                            options and comprehensive service packages maintained by McLaren-certified technicians.
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
-                            4. Can I schedule a test drive for a McLaren?
-                        </button>
-                    </h2>
-                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body">
-                            Absolutely! We offer exclusive test drive experiences by appointment. Contact our sales team to schedule your personalized McLaren driving experience.
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
-                            5. Do you offer financing for McLaren purchases?
-                        </button>
-                    </h2>
-                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body">
-                            Yes, we work with exclusive financial partners who specialize in luxury and supercar financing. Our finance team will create a customized plan that fits your requirements.
-                        </div>
-                    </div>
+        <div id="faq-container">
+            <!-- FAQ content will be loaded here dynamically -->
+            <div class="text-center" id="faq-loader-spinner">
+                <div class="spinner-border text-secondary" role="status">
+                    <span class="visually-hidden">Loading...</span>
                 </div>
             </div>
         </div>
@@ -1482,7 +1530,8 @@
         <div class="footer-childs">
             <div class="footer-child1">
                 <h1>NOVA</h1>
-                <p>We offer a wide range of vehicles for all your driving needs. We have the perfect car to meet your needs.</p>
+                <p>We offer a wide range of vehicles for all your driving needs. We have the perfect car to meet your
+                    needs.</p>
                 <div class="info-cont">
                     <i class="fa-solid fa-phone"></i>
                     <div>
@@ -1504,7 +1553,7 @@
                     <i class="fa-brands fa-youtube"></i>
                 </div>
             </div>
-            
+
             <div class="footer-child3">
                 <h1>WORKING HOURS</h1>
                 <p>Mon - Fri: 9:00AM - 9:00PM</p>
@@ -1604,6 +1653,8 @@
         </div>
     </div>
 
-    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js?v=3"></script>
 </body>
+
 </html>
